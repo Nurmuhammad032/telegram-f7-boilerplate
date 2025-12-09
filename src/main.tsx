@@ -1,51 +1,42 @@
-import { StrictMode } from "react";
-import ReactDOM from "react-dom/client";
-import {
-  ErrorComponent,
-  RouterProvider,
-  createRouter,
-} from "@tanstack/react-router";
+import React from "react";
+import { createRoot } from "react-dom/client";
 
-// Import the generated route tree
-import { routeTree } from "./routeTree.gen";
+import Framework7React from "framework7-react";
+import Framework7 from "./framework7-components";
 
+import "./i18n";
+
+// @ts-expect-error i know
+import "framework7/css/bundle";
+
+import "./app/styles/icons.css";
 import "./app/styles/globals.css";
-import { queryClient, QueryProvider } from "./app/providers";
-import { AppContainer } from "./shared/ui";
+import dayjs from "dayjs";
+import "dayjs/locale/uz-latn.js";
 
-// Create a new router instance
-const router = createRouter({
-  routeTree,
-  context: {
-    auth: undefined!,
-    queryClient: queryClient,
-  },
-  defaultPreload: "intent",
-  scrollRestoration: true,
-  defaultStructuralSharing: true,
-  defaultPreloadStaleTime: 0,
-  defaultErrorComponent: ({ error }) => <ErrorComponent error={error} />,
-});
+import App from "./App";
+import { initSDK } from "./init";
+import i18n from "./i18n";
 
-// Register the router instance for type safety
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router;
-  }
-}
+Framework7.use(Framework7React);
 
-// Render the app
-const rootElement = document.getElementById("app");
-if (rootElement && !rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement);
+dayjs.locale(i18n.language === "uz" ? "uz-latn" : i18n.language);
 
-  root.render(
-    <StrictMode>
-      <AppContainer>
-        <QueryProvider>
-          <RouterProvider router={router} />
-        </QueryProvider>
-      </AppContainer>
-    </StrictMode>
-  );
-}
+const renderRoot = () => {
+  const root = createRoot(document.getElementById("app")!);
+  root.render(React.createElement(App));
+};
+
+const renderLanding = () => {
+  console.log("something went wrong");
+};
+
+initSDK()
+  .then(() => {
+    renderRoot();
+  })
+  .catch((e) => {
+    renderLanding();
+    console.error(e);
+    return;
+  });

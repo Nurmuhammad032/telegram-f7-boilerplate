@@ -1,2 +1,2 @@
 export { default as QueryProvider } from "./query-provider";
-export * from "./query-client";
+export * from "./theme-provider";

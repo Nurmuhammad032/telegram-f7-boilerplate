@@ -1,0 +1,18 @@
+.perspective-500 {
+  perspective: 500px;
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-flip {
+  animation: flip 0.3s ease-out forwards;
+}

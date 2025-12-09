@@ -1,3 +1,6 @@
+import { QueryClient } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
+
 const ONE_MINUTE = 60 * 1000;
 const THIRTY_MINUTES = ONE_MINUTE * 30;
 const FIVE_MINUTES = ONE_MINUTE * 5;
@@ -22,3 +25,17 @@ export const generateQueryKey = (
 ): [RequestKey, ...unknown[]] => {
   return [name, ...additional];
 };
+
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (errorCount, error) => {
+        const err = error as AxiosError;
+        if (err.response?.status === 401 || err.response?.status === 404) {
+          return false;
+        }
+        return errorCount < 2; // Retry 2 times
+      },
+    },
+  },
+});

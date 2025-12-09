@@ -1,0 +1,79 @@
+/* Framework7 stuff */
+.toolbar-bottom:before,
+.ios .toolbar-bottom-ios:before,
+.md .toolbar-bottom-md:before {
+  display: none !important;
+}
+
+.navbar-bg:after {
+  /* display: none !important; */
+  display: none;
+}
+.subnavbar:after {
+  /* display: none !important; */
+  display: none;
+}
+
+.navbar .title {
+  font-size: 16px;
+}
+
+/* Navbar */
+@supports (
+  (-webkit-backdrop-filter: blur(20px)) or (backdrop-filter: blur(20px))
+) {
+  .ios-translucent-bars .navbar-bg {
+    background-color: var(--surface-primary);
+  }
+}
+
+/* Profile header */
+.profile-header {
+  display: block !important;
+}
+
+.profile-header .title-large-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+#app button {
+  width: auto;
+}
+
+#app .link .popup-close {
+  color: red;
+}
+
+p {
+  margin: 0;
+}
+
+/* a links */
+a {
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: none;
+  color: initial;
+}
+
+.ios .link.active-state {
+  opacity: 1;
+}
+
+/* swiper-container.tabs,
+swiper-container.tabs > .tab {
+  height: auto !important;
+  align-self: stretch;
+}
+
+.swiper-container,
+.swiper-wrapper,
+.swiper,
+.swiper-slide {
+  height: auto !important;
+  align-self: stretch;
+} */

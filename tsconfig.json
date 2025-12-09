@@ -22,10 +22,11 @@
     "noUncheckedSideEffectImports": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
       "~app/*": ["./src/app/*"],
+      "~icons/*": ["./src/icons/*"],
       "~i18n": ["./src/i18n"],
       "~widgets/*": ["./src/widgets/*"],
+      "~pages/*": ["./src/pages/*"],
       "~features/*": ["./src/features/*"],
       "~entities/*": ["./src/entities/*"],
       "~shared/*": ["./src/shared/*"],
